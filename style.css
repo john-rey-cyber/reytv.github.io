@@ -1,0 +1,673 @@
+/* 
+  CpT for Freshies - Modern Robotics Design with Dark Mode
+  Digital, interactive, and futuristic aesthetic
+*/
+
+:root {
+  --primary-color: #0a0e27;
+  --secondary-color: #1a1f3a;
+  --accent-cyan: #00d4ff;
+  --accent-purple: #9d4edd;
+  --accent-neon-green: #39ff14;
+  --text-light: #e0e0e0;
+  --text-dark: #0a0e27;
+  --border-color: #00d4ff;
+  --shadow-cyan: 0 0 20px rgba(0, 212, 255, 0.3);
+  --shadow-purple: 0 0 20px rgba(157, 78, 221, 0.3);
+}
+
+body.dark-mode {
+  --primary-color: #0a0e27;
+  --secondary-color: #1a1f3a;
+  --text-light: #e0e0e0;
+}
+
+body.light-mode {
+  --primary-color: #f5f5f5;
+  --secondary-color: #ffffff;
+  --text-light: #1a1f3a;
+  --border-color: #9d4edd;
+  --shadow-cyan: 0 0 15px rgba(157, 78, 221, 0.2);
+  --shadow-purple: 0 0 15px rgba(0, 212, 255, 0.2);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Courier New', monospace;
+  background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+  color: var(--text-light);
+  line-height: 1.6;
+  min-height: 100vh;
+  transition: background 0.5s ease, color 0.5s ease;
+}
+
+/* ========== HEADER & NAVIGATION ========== */
+
+header {
+  background: rgba(10, 14, 39, 0.95);
+  backdrop-filter: blur(10px);
+  border-bottom: 2px solid var(--accent-cyan);
+  box-shadow: var(--shadow-cyan);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  transition: all 0.3s ease;
+}
+
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 1.5rem 2rem;
+  gap: 2rem;
+}
+
+.logo {
+  font-size: 1.8rem;
+  font-weight: bold;
+  color: var(--accent-cyan);
+  text-shadow: 0 0 10px var(--accent-cyan);
+  letter-spacing: 2px;
+  animation: glow 2s ease-in-out infinite;
+}
+
+@keyframes glow {
+  0%, 100% { text-shadow: 0 0 10px var(--accent-cyan), 0 0 20px var(--accent-purple); }
+  50% { text-shadow: 0 0 20px var(--accent-cyan), 0 0 40px var(--accent-purple), 0 0 60px rgba(0, 212, 255, 0.5); }
+}
+
+.nav-menu {
+  display: flex;
+  list-style: none;
+  gap: 2rem;
+  flex: 1;
+}
+
+.nav-menu li a {
+  color: var(--text-light);
+  text-decoration: none;
+  font-size: 1rem;
+  letter-spacing: 1px;
+  position: relative;
+  transition: all 0.3s ease;
+  padding: 0.5rem 1rem;
+  border: 1px solid transparent;
+}
+
+.nav-menu li a::before {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: linear-gradient(90deg, var(--accent-cyan), var(--accent-purple));
+  transition: width 0.3s ease;
+}
+
+.nav-menu li a:hover {
+  color: var(--accent-cyan);
+  text-shadow: 0 0 10px var(--accent-cyan);
+  border: 1px solid var(--accent-cyan);
+}
+
+.nav-menu li a:hover::before {
+  width: 100%;
+}
+
+/* Dark Mode Toggle Button */
+.dark-mode-btn {
+  background: linear-gradient(135deg, var(--accent-cyan), var(--accent-purple));
+  border: 2px solid var(--accent-cyan);
+  color: white;
+  padding: 0.7rem 1rem;
+  font-size: 1.2rem;
+  cursor: pointer;
+  border-radius: 50%;
+  width: 50px;
+  height: 50px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
+  box-shadow: var(--shadow-cyan);
+}
+
+.dark-mode-btn:hover {
+  transform: scale(1.1) rotate(20deg);
+  box-shadow: 0 0 30px var(--accent-cyan), 0 0 40px var(--accent-purple);
+}
+
+.dark-mode-btn:active {
+  transform: scale(0.95) rotate(20deg);
+}
+
+/* ========== MAIN CONTENT ========== */
+
+main {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 3rem 2rem;
+}
+
+section {
+  margin-bottom: 4rem;
+  padding: 2rem;
+  background: rgba(26, 31, 58, 0.6);
+  border: 1px solid var(--accent-cyan);
+  border-radius: 8px;
+  backdrop-filter: blur(5px);
+  box-shadow: var(--shadow-cyan);
+  transition: all 0.3s ease;
+}
+
+section:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 0 30px var(--accent-cyan), 0 0 40px var(--accent-purple);
+  border-color: var(--accent-purple);
+}
+
+body.light-mode section {
+  background: rgba(255, 255, 255, 0.9);
+  border-color: var(--accent-purple);
+}
+
+/* Hero Section */
+.hero {
+  background: linear-gradient(135deg, rgba(0, 212, 255, 0.1), rgba(157, 78, 221, 0.1));
+  text-align: center;
+  padding: 4rem 2rem;
+  border: 2px solid var(--accent-cyan);
+}
+
+.hero h2 {
+  font-size: 3rem;
+  margin-bottom: 1rem;
+  color: var(--accent-cyan);
+  text-shadow: 0 0 20px var(--accent-cyan);
+  letter-spacing: 2px;
+  animation: slideDown 0.8s ease-out;
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.hero p {
+  font-size: 1.2rem;
+  color: var(--text-light);
+  animation: slideUp 0.8s ease-out 0.2s both;
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Section Headers */
+h3 {
+  color: var(--accent-purple);
+  font-size: 1.8rem;
+  margin-bottom: 1.5rem;
+  letter-spacing: 1px;
+  text-shadow: 0 0 10px var(--accent-purple);
+}
+
+p {
+  color: var(--text-light);
+  font-size: 1rem;
+  margin-bottom: 1rem;
+}
+
+/* ========== BUTTONS ========== */
+
+.cta-button, a.cta-button {
+  display: inline-block;
+  background: linear-gradient(135deg, var(--accent-cyan), var(--accent-purple));
+  color: white;
+  padding: 1rem 2rem;
+  margin-top: 1rem;
+  border: 2px solid var(--accent-cyan);
+  border-radius: 5px;
+  text-decoration: none;
+  font-size: 1rem;
+  font-weight: bold;
+  letter-spacing: 1px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: var(--shadow-cyan);
+  position: relative;
+  overflow: hidden;
+}
+
+.cta-button::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+  transition: left 0.5s ease;
+}
+
+.cta-button:hover {
+  transform: scale(1.05) translateY(-3px);
+  box-shadow: 0 0 30px var(--accent-cyan), 0 0 40px var(--accent-purple);
+  border-color: var(--accent-neon-green);
+}
+
+.cta-button:hover::before {
+  left: 100%;
+}
+
+.cta-button:active {
+  transform: scale(0.98);
+}
+
+/* ========== FORMAT TABS ========== */
+
+.tabs-container {
+  display: flex;
+  gap: 1rem;
+  margin: 2rem 0;
+  flex-wrap: wrap;
+  justify-content: center;
+  padding: 1.5rem;
+  background: rgba(0, 212, 255, 0.05);
+  border: 1px solid var(--accent-cyan);
+  border-radius: 8px;
+  backdrop-filter: blur(5px);
+}
+
+.tab {
+  padding: 1rem 2rem;
+  background: rgba(26, 31, 58, 0.8);
+  border: 2px solid var(--accent-cyan);
+  color: var(--text-light);
+  cursor: pointer;
+  border-radius: 5px;
+  font-weight: bold;
+  letter-spacing: 1px;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+  font-family: 'Courier New', monospace;
+  font-size: 0.95rem;
+}
+
+.tab::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(0, 212, 255, 0.3), transparent);
+  transition: left 0.4s ease;
+  z-index: -1;
+}
+
+.tab:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 0 15px var(--accent-cyan);
+  color: var(--accent-cyan);
+}
+
+.tab:hover::before {
+  left: 100%;
+}
+
+.tab.active {
+  background: linear-gradient(135deg, var(--accent-cyan), var(--accent-purple));
+  box-shadow: 0 0 25px var(--accent-cyan), inset 0 0 20px rgba(157, 78, 221, 0.5);
+  color: white;
+  border-color: var(--accent-purple);
+}
+
+.tab-content {
+  display: none;
+  animation: fadeIn 0.5s ease-out;
+}
+
+.tab-content.active {
+  display: block;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ========== COURSE CARDS ========== */
+
+.course-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 2rem;
+  margin-top: 2rem;
+}
+
+.course-card {
+  background: rgba(0, 212, 255, 0.05);
+  border: 2px solid var(--accent-cyan);
+  padding: 2rem;
+  border-radius: 8px;
+  transition: all 0.3s ease;
+  box-shadow: var(--shadow-cyan);
+  position: relative;
+}
+
+.course-card::before {
+  content: '';
+  position: absolute;
+  top: -2px;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: linear-gradient(90deg, var(--accent-cyan), var(--accent-purple), transparent);
+  animation: scanline 2s infinite;
+}
+
+@keyframes scanline {
+  0%, 100% { opacity: 0.5; }
+  50% { opacity: 1; }
+}
+
+.course-card h3 {
+  color: var(--accent-cyan);
+  margin-top: 0.5rem;
+}
+
+.course-card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 0 30px var(--accent-cyan), 0 0 40px var(--accent-purple);
+  border-color: var(--accent-neon-green);
+}
+
+.course-card a {
+  display: inline-block;
+  margin-top: 1rem;
+  color: var(--accent-cyan);
+  text-decoration: none;
+  border-bottom: 2px solid var(--accent-cyan);
+  transition: all 0.3s ease;
+  padding: 0.5rem 0;
+}
+
+.course-card a:hover {
+  color: var(--accent-neon-green);
+  border-bottom-color: var(--accent-neon-green);
+  padding-left: 0.5rem;
+}
+
+/* ========== FEATURES LIST ========== */
+
+.features ul {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1.5rem;
+  margin-top: 2rem;
+}
+
+.features li {
+  padding: 1.5rem;
+  background: linear-gradient(135deg, rgba(0, 212, 255, 0.1), rgba(157, 78, 221, 0.1));
+  border: 1px solid var(--accent-cyan);
+  border-radius: 5px;
+  color: var(--accent-cyan);
+  font-weight: bold;
+  text-align: center;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.features li::before {
+  content: '▶';
+  position: absolute;
+  left: -2rem;
+  transition: left 0.3s ease;
+  color: var(--accent-neon-green);
+}
+
+.features li:hover {
+  transform: scale(1.05);
+  background: linear-gradient(135deg, rgba(0, 212, 255, 0.2), rgba(157, 78, 221, 0.2));
+  box-shadow: var(--shadow-purple);
+  border-color: var(--accent-purple);
+}
+
+.features li:hover::before {
+  left: 0.5rem;
+}
+
+/* ========== FOOTER ========== */
+
+footer {
+  background: rgba(10, 14, 39, 0.95);
+  border-top: 2px solid var(--accent-cyan);
+  box-shadow: var(--shadow-cyan);
+  padding: 2rem;
+  text-align: center;
+  margin-top: 4rem;
+  color: var(--text-light);
+  letter-spacing: 1px;
+}
+
+footer p {
+  margin: 0;
+  color: var(--accent-cyan);
+}
+
+/* ========== DIGITAL GRID BACKGROUND ========== */
+
+section::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-image: 
+    linear-gradient(0deg, transparent 24%, rgba(0, 212, 255, 0.08) 25%, rgba(0, 212, 255, 0.08) 26%, transparent 27%, transparent 74%, rgba(0, 212, 255, 0.08) 75%, rgba(0, 212, 255, 0.08) 76%, transparent 77%, transparent),
+    linear-gradient(90deg, transparent 24%, rgba(0, 212, 255, 0.08) 25%, rgba(0, 212, 255, 0.08) 26%, transparent 27%, transparent 74%, rgba(0, 212, 255, 0.08) 75%, rgba(0, 212, 255, 0.08) 76%, transparent 77%, transparent);
+  background-size: 40px 40px;
+  pointer-events: none;
+  z-index: 0;
+}
+
+section {
+  position: relative;
+}
+
+section > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* ========== GLITCH EFFECT ========== */
+
+@keyframes glitch {
+  0% { transform: translate(0); }
+  20% { transform: translate(-2px, 2px); }
+  40% { transform: translate(-2px, -2px); }
+  60% { transform: translate(2px, 2px); }
+  80% { transform: translate(2px, -2px); }
+  100% { transform: translate(0); }
+}
+
+h2, h3 {
+  position: relative;
+}
+
+h2:hover, h3:hover {
+  animation: glitch 0.3s ease-in-out;
+}
+
+/* ========== CYBER LINES ========== */
+
+.cyber-line {
+  display: block;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--accent-cyan), transparent);
+  margin: 1.5rem 0;
+  animation: pulse 3s infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 0.3; }
+  50% { opacity: 1; }
+}
+
+/* ========== TERMINAL-STYLE TEXT ========== */
+
+.terminal-text {
+  font-family: 'Courier New', monospace;
+  color: var(--accent-cyan);
+  text-shadow: 0 0 10px var(--accent-cyan);
+  letter-spacing: 2px;
+}
+
+/* ========== DIGITAL CARDS WITH HOLOGRAM EFFECT ========== */
+
+.course-card {
+  perspective: 1000px;
+}
+
+.course-card:hover {
+  filter: drop-shadow(0 0 20px var(--accent-cyan));
+}
+
+/* ========== RESPONSIVENESS ========== */
+
+@media (max-width: 768px) {
+  .navbar {
+    flex-wrap: wrap;
+    gap: 1rem;
+    padding: 1rem;
+  }
+
+  .logo {
+    flex: 1;
+    font-size: 1.4rem;
+  }
+
+  .nav-menu {
+    order: 3;
+    flex-basis: 100%;
+    gap: 1rem;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .nav-menu li a {
+    font-size: 0.9rem;
+    padding: 0.4rem 0.8rem;
+  }
+
+  .hero h2 {
+    font-size: 2rem;
+  }
+
+  h3 {
+    font-size: 1.4rem;
+  }
+
+  section {
+    padding: 1.5rem;
+  }
+
+  main {
+    padding: 1.5rem 1rem;
+  }
+
+  .course-list {
+    grid-template-columns: 1fr;
+  }
+
+  .features ul {
+    grid-template-columns: 1fr;
+  }
+
+  .dark-mode-btn {
+    width: 45px;
+    height: 45px;
+    font-size: 1rem;
+  }
+
+  .tabs-container {
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .tab {
+    width: 100%;
+    padding: 0.8rem 1.5rem;
+  }
+}
+
+/* ========== DARK MODE JAVASCRIPT TOGGLE ========== */
+/* Add this script to each HTML file before closing body tag */
+/*
+<script>
+  const darkModeToggle = document.getElementById('darkModeToggle');
+  const htmlElement = document.documentElement;
+  
+  // Check for saved preference or default to dark mode
+  const isDarkMode = localStorage.getItem('darkMode') !== 'false';
+  
+  function setDarkMode(dark) {
+    if (dark) {
+      htmlElement.style.colorScheme = 'dark';
+      document.body.classList.add('dark-mode');
+      document.body.classList.remove('light-mode');
+      darkModeToggle.textContent = '☀️';
+    } else {
+      htmlElement.style.colorScheme = 'light';
+      document.body.classList.remove('dark-mode');
+      document.body.classList.add('light-mode');
+      darkModeToggle.textContent = '🌙';
+    }
+    localStorage.setItem('darkMode', dark);
+  }
+  
+  setDarkMode(isDarkMode);
+  
+  darkModeToggle.addEventListener('click', () => {
+    const currentlyDark = document.body.classList.contains('dark-mode');
+    setDarkMode(!currentlyDark);
+  });
+</script>
+*/

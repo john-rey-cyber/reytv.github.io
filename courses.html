@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Courses - CpT for Freshies</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header>
+      <nav class="navbar">
+        <h1 class="logo">CpT for Freshies</h1>
+        <ul class="nav-menu">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="courses.html">Courses</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main>
+      <section class="courses">
+        <h2>Our Courses</h2>
+        <p>
+          All courses are completely free and designed for college freshmen.
+        </p>
+
+        <!-- Course Year Tabs -->
+        <div class="tabs-container">
+          <button class="tab active" data-tab="year1">📅 1st Year</button>
+          <button class="tab" data-tab="year2">📅 2nd Year</button>
+          <button class="tab" data-tab="year3">📅 3rd Year</button>
+        </div>
+
+        <!-- 1st Year Tab -->
+        <div id="year1" class="tab-content active">
+          <div class="course-list">
+            <article class="course-card">
+              <h3>BCP 111</h3>
+              <p>Occupational Health and Safety</p>
+              <a href="course-bcp111.html">View Course</a>
+            </article>
+
+            <article class="course-card">
+              <h3>BCP 112</h3>
+              <p>Computer Programming Technology 1</p>
+              <a href="course-bcp112.html">View Course</a>
+            </article>
+
+            <article class="course-card">
+              <h3>BCP 113</h3>
+              <p>Digital Electronics</p>
+              <a href="course-bcp113.html">View Course</a>
+            </article>
+
+            <article class="course-card">
+              <h3>BCP 121</h3>
+              <p>Computer Programming in Technology 2</p>
+              <a href="course-bcp121.html">View Course</a>
+            </article>
+
+            <article class="course-card">
+              <h3>BCP 122</h3>
+              <p>Computer-Aided Design 2D</p>
+              <a href="course-bcp122.html">View Course</a>
+            </article>
+
+            <article class="course-card">
+              <h3>BCP 123</h3>
+              <p>Industrial Electronics</p>
+              <a href="course-bcp123.html">View Course</a>
+            </article>
+
+            <article class="course-card">
+              <h3>BCP 124</h3>
+              <p>Computer Servicing 1</p>
+              <a href="course-bcp124.html">View Course</a>
+            </article>
+          </div>
+        </div>
+
+        <!-- 2nd Year Tab -->
+        <div id="year2" class="tab-content">
+          <div class="course-list">
+            <article class="course-card">
+              <h3>BCP 211</h3>
+              <p>Computer Programming in Technology 3</p>
+              <a href="course-bcp211.html">View Course</a>
+            </article>
+
+            <article class="course-card">
+              <h3>BCP 212</h3>
+              <p>Computer-Aided Design 3D</p>
+              <a href="course-bcp212.html">View Course</a>
+            </article>
+
+            <article class="course-card">
+              <h3>BCP 213</h3>
+              <p>Computer Servicing 2</p>
+              <a href="course-bcp213.html">View Course</a>
+            </article>
+
+            <article class="course-card">
+              <h3>BCP 221</h3>
+              <p>Computer Programming in Technology 4</p>
+              <a href="course-bcp221.html">View Course</a>
+            </article>
+
+            <article class="course-card">
+              <h3>BCP 222</h3>
+              <p>Industrial Internet of Things</p>
+              <a href="course-bcp222.html">View Course</a>
+            </article>
+
+            <article class="course-card">
+              <h3>BCP 223</h3>
+              <p>Embedded System</p>
+              <a href="course-bcp223.html">View Course</a>
+            </article>
+          </div>
+        </div>
+
+        <!-- 3rd Year Tab -->
+        <div id="year3" class="tab-content">
+          <div class="course-list">
+            <article class="course-card">
+              <h3>BCP 311</h3>
+              <p>Programmable Controllers</p>
+              <a href="course-bcp311.html">View Course</a>
+            </article>
+
+            <article class="course-card">
+              <h3>BCP 312</h3>
+              <p>Computer-Aided Manufacturing</p>
+              <a href="course-bcp312.html">View Course</a>
+            </article>
+
+            <article class="course-card">
+              <h3>BCP 313</h3>
+              <p>Video System</p>
+              <a href="course-bcp313.html">View Course</a>
+            </article>
+
+            <article class="course-card">
+              <h3>BCP 321</h3>
+              <p>Industrial Robotics</p>
+              <a href="course-bcp321.html">View Course</a>
+            </article>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <p>&copy; 2026 CpT for Freshies. All rights reserved.</p>
+    </footer>
+
+    <script>
+      // Permanent dark mode
+      document.documentElement.style.colorScheme = "dark";
+      document.body.classList.add("dark-mode");
+
+      // Tab functionality
+      const tabButtons = document.querySelectorAll(".tab");
+      const tabContents = document.querySelectorAll(".tab-content");
+
+      tabButtons.forEach((button) => {
+        button.addEventListener("click", () => {
+          const tabName = button.getAttribute("data-tab");
+
+          // Remove active class from all tabs and contents
+          tabButtons.forEach((btn) => btn.classList.remove("active"));
+          tabContents.forEach((content) => content.classList.remove("active"));
+
+          // Add active class to clicked tab and corresponding content
+          button.classList.add("active");
+          document.getElementById(tabName).classList.add("active");
+        });
+      });
+    </script>
+  </body>
+</html>
